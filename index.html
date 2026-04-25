@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Visit Zambia – The Real Africa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green:  #1B6B3A;
+      --red:    #C1272D;
+      --orange: #E87722;
+      --black:  #0D0D0D;
+      --black2: #141414;
+      --copper: #B87333;
+      --cream:  #F5EFE6;
+      --warm:   #FAF5EE;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 50px;
+      transition: background 0.4s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(10px);
+      padding: 12px 50px;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 900;
+      color: #fff; letter-spacing: 2px;
+    }
+    .logo em { color: var(--orange); font-style: normal; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase;
+      font-weight: 500; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh; min-height: 600px;
+      background: var(--black);
+      display: flex; flex-direction: column;
+      justify-content: flex-end; align-items: flex-start;
+      padding: 0 60px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 60%, rgba(232,119,34,0.2) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 30%, rgba(27,107,58,0.18) 0%, transparent 55%),
+        linear-gradient(160deg, #0d0d0d 0%, #1a0e06 60%, #0d1a10 100%);
+    }
+    .hero-waterfall {
+      position: absolute; right: -40px; top: 0; bottom: 0;
+      width: 55%; display: flex; align-items: center; justify-content: center;
+      font-size: 22rem; opacity: 0.06; user-select: none; pointer-events: none;
+    }
+    .hero-tag {
+      position: relative;
+      background: var(--orange); color: #fff;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; padding: 7px 16px; border-radius: 2px;
+      margin-bottom: 22px; display: inline-block;
+      animation: riseUp 0.8s ease both;
+    }
+    .hero h1 {
+      position: relative;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      color: #fff; line-height: 0.95; font-weight: 900;
+      margin-bottom: 24px;
+      animation: riseUp 1s 0.2s ease both;
+    }
+    .hero h1 .accent { color: var(--orange); }
+    .hero-sub {
+      position: relative;
+      color: rgba(255,255,255,0.6); max-width: 460px;
+      font-size: 1rem; line-height: 1.75; font-weight: 300;
+      margin-bottom: 36px;
+      animation: riseUp 1s 0.4s ease both;
+    }
+    .hero-actions {
+      position: relative; display: flex; gap: 16px; flex-wrap: wrap;
+      animation: riseUp 1s 0.6s ease both;
+    }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+      padding: 14px 34px; font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      border: none; border-radius: 2px; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(232,119,34,0.45); }
+    .btn-outline {
+      background: transparent; color: #fff;
+      padding: 14px 34px; font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 2px;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+    .hero-scroll {
+      position: absolute; bottom: 32px; right: 60px;
+      color: rgba(255,255,255,0.3); font-size: 0.72rem;
+      letter-spacing: 3px; text-transform: uppercase;
+      writing-mode: vertical-rl;
+      animation: blink 2.5s infinite;
+    }
+
+    /* ── FLAG BAND ── */
+    .flag-band {
+      display: flex; height: 6px;
+    }
+    .flag-band div { flex: 1; }
+
+    /* ── INTRO / STATS ── */
+    #intro {
+      background: var(--black2); color: #fff;
+      padding: 90px 60px;
+    }
+    .intro-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start; max-width: 1100px;
+    }
+    .intro-label {
+      color: var(--orange); font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 4px;
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+    .intro-grid h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      line-height: 1.15; color: #fff; margin-bottom: 20px;
+    }
+    .intro-grid p {
+      color: rgba(255,255,255,0.55); line-height: 1.8;
+      font-size: 0.97rem; font-weight: 300;
+    }
+    .stats-block {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .stat-box {
+      border: 1px solid rgba(232,119,34,0.25);
+      border-radius: 4px; padding: 24px 20px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .stat-box:hover {
+      border-color: var(--orange);
+      background: rgba(232,119,34,0.06);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem; font-weight: 700;
+      color: var(--orange); line-height: 1;
+    }
+    .stat-lbl { color: rgba(255,255,255,0.45); font-size: 0.8rem; margin-top: 6px; }
+
+    /* ── DESTINATIONS ── */
+    #destinations { padding: 90px 60px; background: var(--warm); }
+    .section-header { max-width: 1100px; margin-bottom: 52px; }
+    .s-label {
+      color: var(--green); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2;
+    }
+    .section-header p {
+      color: #666; max-width: 520px; line-height: 1.75;
+      margin-top: 12px; font-size: 0.95rem; font-weight: 300;
+    }
+
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 20px; max-width: 1100px;
+    }
+    .dest-card {
+      border-radius: 6px; overflow: hidden;
+      position: relative; cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+    .dest-card:hover { transform: scale(1.02); }
+    .dest-card.large { grid-column: span 2; }
+    .dest-thumb {
+      width: 100%; height: 260px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; position: relative;
+    }
+    .dest-card.large .dest-thumb { height: 320px; }
+    .dest-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+    }
+    .dest-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 20px 22px;
+    }
+    .dest-cat {
+      display: inline-block; background: var(--orange);
+      color: #fff; font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 2px; margin-bottom: 8px;
+    }
+    .dest-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      color: #fff; font-size: 1.4rem; font-weight: 700; line-height: 1.2;
+    }
+    .dest-info p { color: rgba(255,255,255,0.7); font-size: 0.82rem; margin-top: 4px; }
+
+    /* ── WILDLIFE STRIP ── */
+    #wildlife {
+      background: var(--green); padding: 70px 60px; color: #fff;
+    }
+    #wildlife .s-label { color: rgba(255,255,255,0.5); }
+    #wildlife h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); color: #fff; margin-bottom: 12px;
+    }
+    #wildlife > p { color: rgba(255,255,255,0.6); max-width: 540px; margin-bottom: 48px; font-size: 0.95rem; line-height: 1.75; }
+    .animal-row {
+      display: flex; gap: 16px; flex-wrap: wrap; max-width: 1100px;
+    }
+    .animal-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px; padding: 12px 22px;
+      display: flex; align-items: center; gap: 10px;
+      transition: background 0.3s;
+    }
+    .animal-pill:hover { background: rgba(255,255,255,0.2); }
+    .animal-pill span:first-child { font-size: 1.4rem; }
+    .animal-pill span:last-child { font-size: 0.88rem; font-weight: 500; }
+
+    /* ── VICTORIA FALLS FEATURE ── */
+    #falls {
+      background: var(--black2); color: #fff;
+      padding: 90px 60px;
+      display: flex; align-items: center; gap: 80px;
+      max-width: 100%;
+    }
+    .falls-emoji {
+      font-size: 12rem; flex-shrink: 0; opacity: 0.85;
+      filter: drop-shadow(0 0 60px rgba(27,107,58,0.5));
+      animation: floatUp 4s ease-in-out infinite;
+    }
+    .falls-text .s-label { color: var(--orange); }
+    .falls-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 20px;
+    }
+    .falls-text p {
+      color: rgba(255,255,255,0.6); font-size: 0.97rem;
+      line-height: 1.8; max-width: 500px; margin-bottom: 28px;
+    }
+    .falls-facts {
+      display: flex; gap: 32px; margin-bottom: 32px; flex-wrap: wrap;
+    }
+    .falls-fact { }
+    .falls-fact strong {
+      display: block; font-size: 1.5rem; color: var(--orange);
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .falls-fact span { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+
+    /* ── EXPERIENCES ── */
+    #experiences { padding: 90px 60px; background: var(--cream); }
+    .exp-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px; max-width: 1100px; margin-top: 48px;
+    }
+    .exp-item {
+      background: #fff; border-radius: 6px;
+      padding: 32px 24px; text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .exp-item:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+    .exp-icon { font-size: 2.8rem; margin-bottom: 16px; }
+    .exp-item h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; margin-bottom: 8px; font-weight: 700;
+    }
+    .exp-item p { color: #777; font-size: 0.87rem; line-height: 1.65; }
+
+    /* ── TRAVEL INFO ── */
+    #info { padding: 90px 60px; background: var(--warm); }
+    .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px; max-width: 1100px; margin-top: 48px;
+    }
+    .info-card {
+      background: var(--black2); color: #fff;
+      border-radius: 6px; padding: 30px 24px;
+    }
+    .info-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--orange); margin-bottom: 14px;
+    }
+    .info-card ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .info-card li {
+      color: rgba(255,255,255,0.6); font-size: 0.87rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .info-card li::before { content: "→"; color: var(--orange); flex-shrink: 0; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--green); color: #fff; padding: 90px 60px; }
+    #contact .s-label { color: rgba(255,255,255,0.5); }
+    #contact h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); color: #fff; margin-bottom: 10px;
+    }
+    #contact > p { color: rgba(255,255,255,0.6); margin-bottom: 40px; max-width: 480px; font-size: 0.95rem; line-height: 1.75; }
+    .contact-row { display: flex; gap: 40px; max-width: 1100px; align-items: flex-start; flex-wrap: wrap; }
+    .contact-form {
+      flex: 1; min-width: 300px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; padding: 14px 16px;
+      border-radius: 3px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem; transition: border-color 0.3s;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+    .contact-form select { color: rgba(255,255,255,0.7); }
+    .contact-form select option { background: #1B6B3A; color: #fff; }
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus { outline: none; border-color: var(--orange); }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
+    .form-msg { font-size: 0.88rem; min-height: 20px; margin-top: 4px; }
+    .contact-aside {
+      flex: 0 0 260px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .aside-box {
+      background: rgba(255,255,255,0.08);
+      border-radius: 6px; padding: 22px 20px;
+    }
+    .aside-box h5 { color: var(--orange); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+    .aside-box p { color: rgba(255,255,255,0.6); font-size: 0.87rem; line-height: 1.65; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      padding: 40px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 900; color: #fff;
+    }
+    .footer-logo em { color: var(--orange); font-style: normal; }
+    footer p { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.4); text-decoration: none;
+      font-size: 0.8rem; transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 0.3; } 50% { opacity: 0.9; }
+    }
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-16px); }
+    }
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 24px; }
+      nav.scrolled { padding: 10px 24px; }
+      .hero { padding: 0 24px 60px; }
+      #intro, #destinations, #wildlife, #falls, #experiences, #info, #contact { padding: 60px 24px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .dest-card.large { grid-column: span 1; }
+      #falls { flex-direction: column; gap: 30px; }
+      .falls-emoji { font-size: 7rem; }
+      footer { padding: 30px 24px; flex-direction: column; text-align: center; }
+      .contact-aside { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">Visit <em>Zambia</em></div>
+  <ul class="nav-links">
+    <li><a href="#intro">About</a></li>
+    <li><a href="#destinations">Explore</a></li>
+    <li><a href="#wildlife">Wildlife</a></li>
+    <li><a href="#falls">Vic Falls</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- FLAG BAND -->
+<div class="flag-band">
+  <div style="background:#198A00;"></div>
+  <div style="background:#DE2010;"></div>
+  <div style="background:#000;"></div>
+  <div style="background:#EF7D00;"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-waterfall">🌊</div>
+  <div class="hero-tag">🌍 Southern Africa · Est. 1964</div>
+  <h1>The <span class="accent">Real</span><br/>Africa<br/>Awaits.</h1>
+  <p class="hero-sub">Home to Victoria Falls, the Zambezi River, and some of Africa's finest untouched wilderness — Zambia is nature at its most magnificent.</p>
+  <div class="hero-actions">
+    <a href="#destinations" class="btn-primary">Start Exploring</a>
+    <a href="#falls" class="btn-outline">Victoria Falls →</a>
+  </div>
+  <div class="hero-scroll">Scroll Down ↓</div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-grid">
+    <div>
+      <p class="intro-label">About Zambia</p>
+      <h2>A Land of Rivers,<br/>Wildlife & Wonder</h2>
+      <p>Zambia is a landlocked gem in sub-Saharan Africa, blessed with the mighty Zambezi River, vast national parks, and a culture as rich as the copper beneath its soil. Known as the "Real Africa", Zambia offers authentic safari experiences far from the tourist crowds.</p>
+      <br/>
+      <p>With over 73 ethnic groups, vibrant local markets, and a history of peaceful democracy, Zambia welcomes visitors with warmth and a genuine smile — the hallmark of its people.</p>
+    </div>
+    <div class="stats-block">
+      <div class="stat-box fade-in">
+        <div class="stat-num">752K</div>
+        <div class="stat-lbl">km² Total Area</div>
+      </div>
+      <div class="stat-box fade-in">
+        <div class="stat-num">19M+</div>
+        <div class="stat-lbl">Population</div>
+      </div>
+      <div class="stat-box fade-in">
+        <div class="stat-num">Lusaka</div>
+        <div class="stat-lbl">Capital City</div>
+      </div>
+      <div class="stat-box fade-in">
+        <div class="stat-num">20+</div>
+        <div class="stat-lbl">National Parks</div>
+      </div>
+      <div class="stat-box fade-in">
+        <div class="stat-num">73+</div>
+        <div class="stat-lbl">Ethnic Groups</div>
+      </div>
+      <div class="stat-box fade-in">
+        <div class="stat-num">English</div>
+        <div class="stat-lbl">Official Language</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-header">
+    <p class="s-label">Top Destinations</p>
+    <h2>Where Will You <em style="color:var(--orange);font-style:normal;">Go?</em></h2>
+    <p>From thundering waterfalls to sleeping under the stars in the bush — every corner of Zambia tells a story.</p>
+  </div>
+  <div class="dest-grid" id="destGrid"></div>
+</section>
+
+<!-- WILDLIFE -->
+<section id="wildlife">
+  <p class="s-label">Zambia Wildlife</p>
+  <h2>Africa's Big Five & More</h2>
+  <p>Zambia's national parks and game management areas protect an extraordinary diversity of wildlife in pristine, uncrowded habitats.</p>
+  <div class="animal-row" id="animalRow"></div>
+</section>
+
+<!-- VICTORIA FALLS FEATURE -->
+<section id="falls">
+  <div class="falls-emoji">💧</div>
+  <div class="falls-text">
+    <p class="s-label">The Wonder of the World</p>
+    <h2>Victoria Falls<br/><em style="color:var(--orange);font-style:normal;">Mosi-oa-Tunya</em></h2>
+    <p>Called <em>Mosi-oa-Tunya</em> — "The Smoke That Thunders" — Victoria Falls is one of the Seven Natural Wonders of the World. Straddling Zambia and Zimbabwe, it is the world's largest waterfall by combined width and height.</p>
+    <div class="falls-facts">
+      <div class="falls-fact">
+        <strong>1,708m</strong>
+        <span>Width of the falls</span>
+      </div>
+      <div class="falls-fact">
+        <strong>108m</strong>
+        <span>Height of the drop</span>
+      </div>
+      <div class="falls-fact">
+        <strong>500M L/min</strong>
+        <span>Peak water flow</span>
+      </div>
+    </div>
+    <a href="#contact" class="btn-primary">Plan a Visit</a>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experiences">
+  <div class="section-header">
+    <p class="s-label">Unique Experiences</p>
+    <h2>Things To Do in Zambia</h2>
+    <p>Beyond the safari, Zambia offers world-class adventures and cultural encounters you won't find anywhere else.</p>
+  </div>
+  <div class="exp-grid" id="expGrid"></div>
+</section>
+
+<!-- TRAVEL INFO -->
+<section id="info">
+  <div class="section-header">
+    <p class="s-label">Travel Essentials</p>
+    <h2>Plan Your Trip</h2>
+    <p>Everything you need to know before visiting Zambia.</p>
+  </div>
+  <div class="info-grid" id="infoGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="s-label">Get In Touch</p>
+  <h2>Start Your Journey</h2>
+  <p>Tell us your dream experience and we'll help you craft the perfect Zambia itinerary.</p>
+  <div class="contact-row">
+    <div class="contact-form">
+      <input type="text" id="cName" placeholder="Your Full Name"/>
+      <input type="email" id="cEmail" placeholder="Email Address"/>
+      <select id="cInterest">
+        <option value="" disabled selected>I'm interested in...</option>
+        <option>Safari & Wildlife</option>
+        <option>Victoria Falls</option>
+        <option>Cultural Tourism</option>
+        <option>Adventure Activities</option>
+        <option>General Enquiry</option>
+      </select>
+      <textarea id="cMsg" placeholder="Tell us about your dream trip..."></textarea>
+      <button class="btn-primary" onclick="sendMsg()">Send Message</button>
+      <div class="form-msg" id="formMsg"></div>
+    </div>
+    <div class="contact-aside">
+      <div class="aside-box">
+        <h5>Best Time to Visit</h5>
+        <p>May–October (dry season) is ideal for wildlife viewing. December–April brings lush green landscapes and birdwatching.</p>
+      </div>
+      <div class="aside-box">
+        <h5>Getting There</h5>
+        <p>Kenneth Kaunda International Airport in Lusaka and Harry Mwanga Nkumbula Airport in Livingstone are the main entry points.</p>
+      </div>
+      <div class="aside-box">
+        <h5>Currency</h5>
+        <p>Zambian Kwacha (ZMW). USD widely accepted at tourist sites. ATMs available in major cities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Visit <em>Zambia</em></div>
+  <p>© 2025 Visit Zambia Tourism · The Real Africa</p>
+  <div class="footer-links">
+    <a href="#intro">About</a>
+    <a href="#destinations">Explore</a>
+    <a href="#wildlife">Wildlife</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // ── Data ──
+  const destinations = [
+    { icon:"💧", bg:"#0d2540", name:"Victoria Falls", loc:"Livingstone", cat:"Wonder of the World", desc:"The world's largest waterfall — a must-see spectacle.", large:true },
+    { icon:"🐘", bg:"#1a2e10", name:"South Luangwa", loc:"Eastern Zambia", cat:"National Park", desc:"Premier walking safari destination & hippo heaven." },
+    { icon:"🌊", bg:"#0d1a2e", name:"Lower Zambezi", loc:"Zambezi River", cat:"River Safari", desc:"Canoe past elephants along Africa's great river." },
+    { icon:"🦁", bg:"#2e1a0d", name:"Kafue National Park", loc:"Central Zambia", cat:"Wildlife Reserve", desc:"One of Africa's largest parks — vast & untouched.", large:true },
+    { icon:"🏔️", bg:"#1a1a2e", name:"Nyika Plateau", loc:"Northern Zambia", cat:"Highland Trek", desc:"Rolling montane grasslands with rare wildlife." },
+  ];
+
+  const animals = [
+    ["🐘","African Elephant"],["🦁","Lion"],["🦏","Black Rhino"],
+    ["🦛","Hippo"],["🐆","Leopard"],["🦒","Giraffe"],
+    ["🐃","Cape Buffalo"],["🐊","Nile Crocodile"],["🦅","Fish Eagle"],
+    ["🐵","Baboon"],["🦌","Puku"],["🐒","Vervet Monkey"],
+  ];
+
+  const experiences = [
+    { icon:"🛶", title:"Canoe Safari", desc:"Paddle the Zambezi past hippos and elephants on a multi-day canoe safari." },
+    { icon:"🚶", title:"Walking Safari", desc:"Explore the bush on foot with expert guides — the ultimate wildlife encounter." },
+    { icon:"🪂", title:"Bungee Jumping", desc:"Jump 111m off Victoria Falls Bridge — one of the world's top bungee spots." },
+    { icon:"🐟", title:"Tiger Fishing", desc:"Battle the fierce tiger fish on the Zambezi — a world-class angling challenge." },
+    { icon:"🌅", title:"Sunset Cruise", desc:"Glide along the Zambezi at sunset with hippos and crocs all around." },
+    { icon:"🏘️", title:"Village Walks", desc:"Visit local Tonga villages and learn traditional crafts, music, and daily life." },
+  ];
+
+  const travelInfo = [
+    { title:"Visas & Entry", items:["KAZA Univisa covers Zambia & Zimbabwe","Available on arrival for many nationalities","Single entry USD $50 · Double entry USD $80","Check your country's requirements before travel"] },
+    { title:"Health & Safety", items:["Yellow fever certificate required from some countries","Malaria prophylaxis strongly recommended","Carry travel insurance at all times","Tap water: drink bottled water in rural areas"] },
+    { title:"Weather & Climate", items:["Cool & dry: May–August (best for safari)","Hot & dry: September–October","Rainy season: November–April","Average temp: 20–30°C year-round"] },
+    { title:"Getting Around", items:["Domestic flights link major parks & cities","Safari operators provide game drives","Hire 4x4 vehicles for self-drive safaris","Bus services connect most major towns"] },
+  ];
+
+  // ── Render Destinations ──
+  const dg = document.getElementById('destGrid');
+  destinations.forEach(d => {
+    const c = document.createElement('div');
+    c.className = 'dest-card fade-in' + (d.large ? ' large' : '');
+    c.innerHTML = `
+      <div class="dest-thumb" style="background:linear-gradient(135deg,${d.bg},#050505);">${d.icon}
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <span class="dest-cat">${d.cat}</span>
+          <h3>${d.name}</h3>
+          <p>📍 ${d.loc} · ${d.desc}</p>
+        </div>
+      </div>`;
+    dg.appendChild(c);
+  });
+
+  // ── Render Animals ──
+  const ar = document.getElementById('animalRow');
+  animals.forEach(([emoji, name]) => {
+    const p = document.createElement('div');
+    p.className = 'animal-pill';
+    p.innerHTML = `<span>${emoji}</span><span>${name}</span>`;
+    ar.appendChild(p);
+  });
+
+  // ── Render Experiences ──
+  const eg = document.getElementById('expGrid');
+  experiences.forEach(e => {
+    const el = document.createElement('div');
+    el.className = 'exp-item fade-in';
+    el.innerHTML = `<div class="exp-icon">${e.icon}</div><h4>${e.title}</h4><p>${e.desc}</p>`;
+    eg.appendChild(el);
+  });
+
+  // ── Render Info Cards ──
+  const ig = document.getElementById('infoGrid');
+  travelInfo.forEach(t => {
+    const c = document.createElement('div');
+    c.className = 'info-card fade-in';
+    c.innerHTML = `<h4>${t.title}</h4><ul>${t.items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+    ig.appendChild(c);
+  });
+
+  // ── Navbar Scroll Effect ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Scroll Fade-In ──
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // ── Contact Form ──
+  function sendMsg() {
+    const name  = document.getElementById('cName').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const inter = document.getElementById('cInterest').value;
+    const msg   = document.getElementById('cMsg').value.trim();
+    const out   = document.getElementById('formMsg');
+
+    if (!name || !email || !inter || !msg) {
+      out.textContent = '⚠️ Please fill in all fields.';
+      out.style.color = '#ffaaaa';
+      return;
+    }
+    if (!email.includes('@')) {
+      out.textContent = '⚠️ Please enter a valid email address.';
+      out.style.color = '#ffaaaa';
+      return;
+    }
+    out.textContent = `✅ Thank you, ${name}! We'll be in touch about your ${inter} experience.`;
+    out.style.color = '#a8f0c0';
+    document.getElementById('cName').value = '';
+    document.getElementById('cEmail').value = '';
+    document.getElementById('cInterest').selectedIndex = 0;
+    document.getElementById('cMsg').value = '';
+  }
+</script>
+</body>
+</html>
